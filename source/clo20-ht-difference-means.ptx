@@ -1,7 +1,182 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <section xml:id="section-ht-difference-means" xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title>Section Name</title>
+  <title>Difference in Means</title>
   <p> 
-    Test
+    We're moving on, again, to another kind of statistic. We've done a
+    difference of proportions, a single proportion, a single mean. Now
+    we have a difference of means. 
+  </p>
+  <p>
+    For a difference in means, there is one numeric variable. This
+    variable is the subject of the research study. There is also a
+    categorical variable with two groups. This can be treatment and
+    control, like with difference of proportion, or it can just be two
+    comparison groups. 
+  </p>
+  <p>
+    It is important for the propability theory here that the groups
+    are independent. This means there is no causal connection:
+    something that happens in one group doesn't affect cases in the
+    other group..
+  </p>
+  <p>
+    As usual, I look at and example. In a study on birthweights, one
+    of the variables is a categorical variable with categories:
+    smoking or non-smoking. This refers to whether or not the mother
+    smoked during pregnancy. This study has two independent groups:
+    the smoking mothers and non-smoking mothers. They don't affect
+    each other. Each categories has a means and the means are
+    independent. 
+  </p>
+  <p>
+    In constrast, for example, a study could measure blood pressure
+    before and after medication. There would still be two groups, the
+    before group and the after group, one for each case. But there is
+    a causal relationship: each before and after come from a single
+    human being. This is not independent.
+  </p>
+  <p>
+    The next figure shows the data that I am considering in this
+    example. There are manhy variables in the dataset, but I have
+    isolated the binary categorical variable smoker or nonsmoker.
+    I've given the number of cases, the mean birthweight and the
+    standard deviation of the birthweight in each group. This is the
+    right situation: two independent means. 
+  </p>
+  <table xml:id="table-smoking-birthweight">
+    <title>Birthweight Data</title>
+    <tabular>
+      <row bottom="medium">
+        <cell> Habit </cell> 
+        <cell> Cases </cell> 
+        <cell> Mean </cell>
+        <cell> SD </cell>
+      </row>
+      <row>
+        <cell> Nonsmoker </cell> 
+        <cell> 867 </cell> 
+        <cell> 7.27 </cell>
+        <cell> 1.23 </cell>
+      </row>
+      <row>
+        <cell> Smoker </cell> 
+        <cell> 114 </cell> 
+        <cell> 6.68 </cell>
+        <cell> 1.60 </cell>
+      </row>
+    </tabular>
+  </table>
+  <p>
+    Obviously, there is a difference in the sample. The question, as
+    always, is whether this difference is statistically significant.
+    Does it provide evidence for an actual different in the
+    population?
+  </p>
+  <p>
+    I state this as a hypothesis test. The null hypothesis is that
+    there is no difference. 
+    <md>
+      H_0: \mu_n - \mu_s = 0
+    </md>
+    I'm writing $\mu_n$ and $\mu_s$ for the two means: average for
+    non-smokers and average for non-smokers. The null hypothesis says
+    that these are the same. The alternative hypothesis says that
+    these are difference. 
+    <md>
+      H_A: \mu_n - \mu_s \neq 0
+    </md>
+    In this form, I am doing a two-sided test, which I will remember
+    later. 
+  </p>
+  <p>
+    The general setup for hypothesis testing is the same as always. We
+    want to know how likely it is that our sample statistic was
+    produced under the null hypothesis. To do this, we make a sampling
+    distribution: a set of statistics produced randomly assumine the
+    null hypothesis. From this , we get a <m>z</m>-score for our
+    sample statistic.  (Since we will end up using the t-distribution,
+    this will end up being a <m>t</m>-score instead of a
+    <m>z</m>-score.) and we do the same here, but we need to worry
+    about conditions. First, as mentioned before, we need independence
+    in the two groups. We have that here, all good.
+  </p>
+  <p>
+    As with previous section for a single mean, we also have to worry
+    about the outliers in the dataset. The sample size here is quite
+    large, so we only need to worry about extreme outliers. I've not
+    shown it here, but if you look at the data set, there some
+    outliers, but nothing extreme.  The mathematics should work here.
+  </p>
+  <p>
+    The central limit theorem tells us that the sampling distribution
+    should be normal. However, like with a single mean, there is good
+    reason in the theory to use the <m>t</m>-distribution instead: the wider
+    distribution with heavier tails better suits these numerical
+    variables. So I need the details of the <m>t</m>-distribution.
+  </p>
+  <p>
+    First, the I need the mean of the sampling distribution. I am
+    doing a difference of means and the null hypothesis is that the
+    difference is zero.  The sampling distribution is under the
+    assumption of the null hypothesis, which says there is no
+    difference between the means. Therefore, the mean of the sampling
+    distribution is zero. 
+  </p>
+  <p> 
+    Second, I needthe standard error: the standard deviation of the
+    sampling distribution. This is given by the probability theory.
+    There have been many expression for various situation and there is
+    yet a new expression here. 
+    <md>
+      SE = \sqrt{ \frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2} }
+    </md>
+    In this formula, <m>\sigma</m> is the mean of each categories and
+    <m>n</m> is the count of each category. 
+  </p>
+  <p>
+    Finally, I need the degrees of freedom parameter. Remember that
+    <m>t</m>-distributions have a parameter, called degrees freedom.
+    In the previous two situations (<m>X^2</m>-squared for multiple
+    categories and hypothesis testing for a single mean), there was a
+    fairly direct way to calculate degrees of freedom. For a
+    difference in means, the actual formula is pretty complicated, and
+    there is some subtle mathematics that makes various adjustments.
+    herefore, we'll just let R calculate the degrees of freedom. 
+  </p>
+  <p>
+    Then I calculate a <m>t</m>-score. This is the same as before: my
+    sample statistic minus the mean of the sampling distribution,
+    which is zero, divided by the standard error. 
+    <md>
+      t = \frac{x - 0}{SE}
+    </md>
+  </p>
+  <p>
+    Finally, I calculate the p-value from the T-score. As before, I'll
+    do this with R (though historically this would be calculated from
+    a table of t-scores.) 
+  </p>
+  <p>
+    That's the process. It's pretty similar to previous processes. The
+    major differences here are the new standard error formula and the
+    strange, hidden method to calculate the degrees of freedom.
+  </p>
+  <p>
+    I can also calculate confidence intervals, using something very
+    similar to to previous processes. Unlike hypothesis testing, there
+    is no null hypothesis, so no zero mean for the sampling
+    distribution. Instead, the mean of the sampling distribution is
+    the sample statistic.  The standard error calculation is the same
+    as for hypothesis testing.  The degrees of freedom parameter is
+    also the same, and again calculated by R for us. 
+  </p>
+  <p>
+    The I need the coefficient for determining the confidence
+    intervals.  This depends on which confidence range I want, and it
+    depends on the degrees of freedom. Again, I let R calculate this
+    for me.  Once I have all this information then, as we've done
+    several time before, the confidence interval is from the mean
+    minus the coefficient times the standard error to the mean plus
+    the coefficient times the standard error. 
   </p>
 </section>

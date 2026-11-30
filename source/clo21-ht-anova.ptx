@@ -1,7 +1,221 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <section xml:id="section-ht-anova" xmlns:xi="http://www.w3.org/2001/XInclude">
-  <title>Section Name</title>
+  <title>ANOVA</title>
   <p> 
-    Test
+    For categorical variables, in <xref ref="section-ht-chi-squared"/>
+    I considered the situation where variables had more than two
+    categories. I needed a new tool there: <m>X^2</m>, which gathered
+    together a total measurment of the variance between the various
+    categories. Now we want to do something similar for numerical
+    variable and consider multiples means
+  </p>
+  <p>
+    As usual, I'll rely on an example to help setup the material.
+    Today, I'll talk about baseball. Many sports have an obsession
+    with their statistics, but I feel the importance of stats to
+    baseball is particularly notable. So let's look at some baseball
+    data.
+  </p>
+  <table xml:id="table-baseball-data">
+    <title>Baseball Players 2018 MLB</title>
+    <tabular>
+      <row bottom="medium">>
+        <cell>Name </cell>
+        <cell> Team </cell>
+        <cell> Position </cell>
+        <cell> AB </cell>
+        <cell> H </cell>
+        <cell> OBP  </cell>
+      </row>
+      <row>
+        <cell>Abreu, J </cell>
+        <cell> CWS </cell>
+        <cell> IF </cell>
+        <cell> 499 </cell>
+        <cell> 132 </cell>
+        <cell> 0.325 </cell>
+      </row>
+      <row>
+        <cell>Acuna Jr., R </cell>
+        <cell> ATL </cell>
+        <cell> OF </cell>
+        <cell> 433 </cell>
+        <cell> 127 </cell>
+        <cell> 0.366 </cell>
+      </row>
+      <row>
+        <cell>Adames, W </cell>
+        <cell> TB </cell>
+        <cell> IF </cell>
+        <cell> 288 </cell>
+        <cell> 80 </cell>
+        <cell> 0.348 </cell>
+      </row>
+      <row>
+        <cell>Adams, M </cell>
+        <cell> STL </cell>
+        <cell> IF </cell>
+        <cell> 306 </cell>
+        <cell> 73 </cell>
+        <cell> 0.309 </cell>
+      </row>
+      <row>
+        <cell>Adduci, J </cell>
+        <cell> DET </cell>
+        <cell> IF </cell>
+        <cell> 176 </cell>
+        <cell> 47 </cell>
+        <cell> 0.290 </cell>
+      </row>
+      <row>
+        <cell>Adrianza, E </cell>
+        <cell> MIN </cell>
+        <cell> IF </cell>
+        <cell> 355 </cell>
+        <cell> 84 </cell>
+        <cell> 0.301 </cell>
+      </row>
+    </tabular>
+  </table>
+  <p>
+    The dataset here consists of players from the 2018 MLB season and
+    their performance in various catgories. Here is just the start of
+    the dataset, showing just a few players and just a few pieces of
+    data.  What I want to focus on today is postion and OBP: on base
+    percentage.  Position is grouped into three categories in this
+    data: in-field, out-field, and catcher. OBP is a measurement of
+    how often the player makes it at least to first base when they are
+    at bat.  The question here: how much does the position category
+    matter for OBP?  Are infields, outfields, or catchers
+    substantially better batters?
+  </p>
+  <p>
+    The following table is a summary of the specific pieces of data
+    related to the research question. These are the three position
+    categories: outfield, infield and catcher. <m>n</m> is the count
+    of each category, and here are the means and standard deviations
+    for the on-base-percentage, OBP, for each. There are three means
+    here, since there are three categories.  This difference from
+    previous learning outcomes: this not a single mean past a
+    threshold or a comparison of two categories, such as treatment and
+    control. New techniques are needed here.
+  </p>
+  <table xml:id="table-baseball-data-2">
+    <title>Positions and OBP</title>
+    <tabular>
+      <row bottom="medium">>
+        <cell> Position </cell>
+        <cell> n </cell>
+        <cell> <m>\mu</m> </cell>
+        <cell> <m>\sigma</m>  </cell>
+      </row>
+        <cell> OF </cell>
+        <cell> 160 </cell>
+        <cell> 0.320 </cell>
+        <cell> 0.045 </cell>
+      <row>
+      </row>
+      <row>
+        <cell> IF </cell>
+        <cell> 205 </cell>
+        <cell> 0.318 </cell>
+        <cell> 0.038 </cell>
+      </row>
+      <row>
+        <cell> C </cell>
+        <cell> 64 </cell>
+        <cell> 0.302 </cell>
+        <cell> 0.038 </cell>
+      </row>
+    </tabular>
+  </table>
+  <p>
+    At a glance, it seems that catchers are a bit worse for OBP than
+    either infielders or outfielders. There is a difference between
+    the first two categories, but it is pretty small. Are these
+    difference significant? This is what we want to know.
+  </p>
+  <p>
+    Now I want to setup the hypothesis testing. This is the same setup
+    as <m>X^2</m>, but with numeric data instead of categorical data.
+    My null hypothesis is that there is no variance between these
+    three categories: in the population, their means are the same. My
+    alternative hypothesis is that there is actually variance in these
+    categories.  When we did <m>X^2</m>, we calculated a <m>X^2</m>
+    statistic. This was a pretty involved process: we had to do a
+    bunch of arithmetic with each potential entry in each potential
+    categories, compare with a null hypothesis proportions, and then
+    add upp all the pieces from all the categories to get a <m>X^2</m>
+    statistic. 
+  </p>
+  <p>
+    Something similar is true here: there is a process to compare all
+    the categories. But each category is now a numeric data sets, so
+    we can't just compare the proportions with the null hypothesis
+    proportions. As a result, the process here is substantially more
+    complicated than even the already complicated <m>X^2</m>
+    statistic.  Therefore, I'm not even going to get into the
+    mathematics here. When we do this calculation in class, we'll let
+    the computer do it. 
+  </p>
+  <p>
+    However, I do want to understand what is being measured. The
+    calculation here is called an <m>f</m>-statistic.  Like the
+    <m>X^2</m> statistic, it is a measure of the total variance among
+    all the categories. It does compare with a mean predicted by the
+    null hypothesis, looking at all the means of the categories. It is
+    always a positive number. If exactly zero, there would be no
+    variation in sample. If large, the variation is substantial. 
+  </p>
+  <p>
+    Then, as always, we compare with a probability distribution. In
+    this case, the distribution is something called an
+    <m>f</m>-distribution. It behaves very similar to a
+    <m>X^2</m>-distribution. It is always positive (since total
+    variance is always a positive measure). It will have a peak near
+    zero. While <m>X^2</m> depended on a degree of freedom paramater,
+    <m>f</m>-distributions have two parameters, both still called
+    degress of freedom. As with the <m>f</m>-statistic, I won't
+    actually even get into the calculation of the degrees of freedom,
+    since it become quite a bit more complicated than before. Higher
+    degrees of freedom will, in general, move the peak further out.
+    In the example I am using this this section, the
+    <m>f</m>-statistic, calculated by R, is approximately <m>5.077</m>. 
+  </p>
+  <p>
+    Having determined a distribution, we look at our sample statistic
+    on the distribution. Then we look at the probability, the area
+    under the distribution, past the sample statistic. Again like
+    <m>X^2</m>, this is always a one-sided right tail test, since the
+    distribution is only positive and only proceeds outward to the
+    right. 
+  </p>
+  <p>
+    This area will be our <m>p</m>-value. As always, it will be the
+    probability of producing our sample statistic (or even more
+    variation than our sample statistic) under the null hypothesis.
+    For the baseball data, the <m>p</m>-value is <m>0.00665</m>, again
+    calculated by computer. 
+  </p>
+  <p>
+    We finish hypothesis testing by comparing the <m>p</m>-value
+    against a threshold of significance. For most usual threshold of
+    significance, this p-value will be significance. We conclude that
+    our data does show substantial variance between the three groups.  
+  </p>
+  <p>
+    This whole process is called ANOVA, which is short for analysis of
+    variance. What we have done here is not the only kind of ANOVA
+    test: there are other types of analysis of variance. But I hope
+    this is a reasonable introductiom.
+  </p>
+  <p>
+    Finally, we don't usually look at confidence intervals for ANOVA.
+    This is, again, the same as for <m>X^2</m>. For both, we could look at
+    the probability distribution and make an interval that capture
+    <m>95\%</m> of the probability. But this would be a range of either
+    <m>f</m>-statistic or the <m>X^2</m> statistic. As such, it's a
+    little less useful. With this more complicated population
+    parameter, a confidence interval is more difficult to interpret. 
   </p>
 </section>
